@@ -1,0 +1,19 @@
+% Load image
+
+I = im2double(imread('21_outdoor_hazy.jpg'));
+%I = im2double(imread('49_hazy.png'));
+%I = im2double(imread('tianjing_2.png'));
+
+
+% Build network
+lgraph = aodNetLayers();
+net = dlnetwork(lgraph);
+
+% (Optional) load pretrained weights
+% load('aodnet_weights.mat','net')
+
+% Dehaze
+J = aodDehaze(net, I);
+
+imshowpair(I, J, 'montage')
+title('Hazy (Left) vs Dehazed (Right)')

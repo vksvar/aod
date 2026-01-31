@@ -1,0 +1,12 @@
+function J = aodDehaze(net, I)
+% I: hazy image in range [0,1]
+
+K = predict(net, I);
+
+% AOD-Net formula
+J = K .* I - K + 1;
+
+% Clamp values
+J = max(min(J,1),0);
+
+end

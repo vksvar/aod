@@ -1,0 +1,49 @@
+function lgraph = aodNetLayers()
+
+% Input
+inputLayer = imageInputLayer([NaN NaN 3], ...
+    'Normalization','none', ...
+    'Name','input');
+
+% Conv layers
+conv1 = convolution2dLayer(3,3,'Padding','same','Name','conv1');
+relu1 = reluLayer('Name','relu1');
+
+conv2 = convolution2dLayer(3,3,'Padding','same','Name','conv2');
+relu2 = reluLayer('Name','relu2');
+
+conv3 = convolution2dLayer(5,3,'Padding','same','Name','conv3');
+relu3 = reluLayer('Name','relu3');
+
+conv4 = convolution2dLayer(7,3,'Padding','same','Name','conv4');
+relu4 = reluLayer('Name','relu4');
+
+conv5 = convolution2dLayer(3,3,'Padding','same','Name','conv5');
+
+% Concatenation
+concat = depthConcatenationLayer(4,'Name','concat');
+
+% Build layer graph
+lgraph = layerGraph(inputLayer);
+
+lgraph = addLayers(lgraph, [conv1 relu1]);
+lgraph = addLayers(lgraph, [conv2 relu2]);
+lgraph = addLayers(lgraph, [conv3 relu3]);
+lgraph = addLayers(lgraph, [conv4 relu4]);
+lgraph = addLayers(lgraph, conv5);
+lgraph = addLayers(lgraph, concat);
+
+% Connections
+lgraph = connectLayers(lgraph,'input','conv1');
+lgraph = connectLayers(lgraph,'relu1','conv2');
+lgraph = connectLayers(lgraph,'relu2','conv3');
+lgraph = connectLayers(lgraph,'relu3','conv4');
+
+lgraph = connectLayers(lgraph,'relu1','concat/in1');
+lgraph = connectLayers(lgraph,'relu2','concat/in2');
+lgraph = connectLayers(lgraph,'relu3','concat/in3');
+lgraph = connectLayers(lgraph,'relu4','concat/in4');
+
+lgraph = connectLayers(lgraph,'concat','conv5');
+
+end
